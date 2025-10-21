@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const checkmaddiler_1 = require("../../madelware/checkmaddiler");
+const user_service_1 = require("./user.service");
+const router = (0, express_1.Router)();
+router.get('/profile', (0, checkmaddiler_1.checktoken)(), user_service_1.gitprofile);
+router.put('/profile/:id', (0, checkmaddiler_1.checktoken)(), user_service_1.blockuser);
+router.delete('/profile/:id', (0, checkmaddiler_1.checktoken)(), user_service_1.deletefriend);
+exports.default = router;
